@@ -1,4 +1,30 @@
 window.LESSONS=[
+{id:"recap",t:"My 2026 recap",u:"Lesson 2 · 10 Dec",c:"#7a4fb3",g:[
+{n:"Talking about a year",k:[
+["a year recap","підсумки року","Stress: a YEAR REcap · I'm going to post a year recap."],
+["an achievement","досягнення","Stress: an aCHIEVEment · Our new product was a big achievement."],
+["a milestone","важливий етап","Stress: a MILEstone · 1000 orders is a milestone."],
+["a success","успіх","Stress: a sucCESS · The expo was a success."],
+["a failure / a setback","невдача","Stress: a FAILure / a SETback · The delivery problem was a setback."],
+["for the first time","вперше","Stress: for the FIRST TIME · I spoke English at an expo for the first time."],
+["to be proud of","пишатися","Stress: to be PROUD of · I'm proud of my team."],
+["to celebrate","святкувати","Stress: to CELebrate · Let's celebrate small wins!"],
+["a goal","ціль","Stress: a GOAL · My goal for 2027 is…"],
+["to grow","рости, розвиватися","Stress: to GROW · OKO grew a lot this year."],
+["to look back (on)","озирнутися назад","Stress: to LOOK BACK · Let's look back on 2026."],
+["a forecast","прогноз","Stress: a FOREcast · My forecast for OKO is…"]]},
+{n:"Past simple or present perfect?",k:[
+["Last month we ___ our first order to Poland. (send)","Last month we sent our first order to Poland.","Last month = finished time → past simple."],
+["I ___ lash lamination myself. (never / try)","I have never tried lash lamination myself.","never, no time given → present perfect."],
+["This year OKO ___ a lot. (grow)","This year OKO has grown a lot.","This year isn't finished → present perfect."],
+["I ___ a video in English yet. (record)","I haven't recorded a video in English yet.","yet → present perfect."],
+["___ to a beauty expo in October? (go)","Did you go to a beauty expo in October?","in October = finished time → past simple."],
+["We ___ all the new tweezers! (sell)","We have already sold all the new tweezers!","already → present perfect."]]},
+{n:"Will or going to",k:[
+["We ___ open a shop in Kyiv. (plan, decided)","We're going to open a shop in Kyiv.","decided plan → going to"],
+["I think OKO ___ grow in 2027. (prediction)","I think OKO will grow in 2027.","opinion / prediction → will"],
+["I ___ learn 10 new words every week. (plan)","I'm going to learn 10 new words every week.","plan → going to"],
+["Maybe we ___ go to a beauty expo abroad. (not sure)","Maybe we will go to a beauty expo abroad.","maybe / I think → will"]]}]},
 {id:"stage",t:"OKO on stage",u:"Lesson 1 · 10 Dec",c:"#c0396b",g:[
 {n:"Brand words",k:[
 ["brow artist","бровіст/ка","Stress: BROW artist"],

@@ -215,6 +215,12 @@ p{margin:0 0 12px}
 .rcard{border:1.5px solid var(--line);border-left:8px solid var(--rose);border-radius:12px;padding:10px 14px}
 .rcard ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 @media(max-width:700px){.rcards{grid-template-columns:minmax(0,1fr)}}
+.cover{display:block;width:100%;max-width:560px;max-height:200px;object-fit:contain;margin:8px auto 4px;border-radius:14px}
+.wpics.one{grid-template-columns:minmax(0,1fr);max-width:380px}
+.wpics.one img{aspect-ratio:auto;object-fit:contain}
+.ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.ngrid>button,.ngrid>.nst{grid-column:1/-1;justify-self:start}
+@media(max-width:700px){.ngrid{grid-template-columns:minmax(0,1fr)}}
 .hwbox{background:var(--soft);border-radius:14px;padding:14px 16px}
 @media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}.match .gp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.lesson{grid-template-columns:minmax(0,1fr)}}
@@ -262,7 +268,9 @@ p{margin:0 0 12px}
       </div>
       <div class="hw" id="hw">
         <h2>Homework</h2>
-        <div class="from">From Lesson 1 · OKO on Stage · 10 Dec</div>
+        <div class="from">From Lesson 2 · My 2026 in Review · 10 Dec</div>
+        <div class="task" data-h="l2hw"><input type="checkbox" id="l2hw"><label for="l2hw"><b>1.</b> Make a 2026 recap for OKO (a Reel, a carousel or stories) with an English caption of 3–5 sentences, using the past simple, the present perfect and going to. Or write it as a private note (8–10 sentences) and send it to your teacher.</label></div>
+        <div class="from" style="margin:12px 0 4px">Lesson 1 · OKO on Stage</div>
         <div class="task" data-h="l1hw"><input type="checkbox" id="l1hw"><label for="l1hw"><b>1.</b> Record a one-minute Instagram Story in English about one OKO product. Use three passive sentences and one question to your followers ↗. Send it to your teacher.</label></div>
         <div class="from" style="margin:12px 0 4px">Earlier · Lesson 4 · Check into a hotel</div>
         <div class="task" data-h="hw1"><input type="checkbox" id="hw1"><label for="hw1"><b>1.</b> Do the hotel exercise online: <a href="https://learningapps.org/watch?v=peredi9oa23" target="_blank" rel="noopener">open task 1</a></label></div>
@@ -367,8 +375,8 @@ p{margin:0 0 12px}
   <p class="foot">OKO lash &amp; brow · Beauty English A2 · <a href="#teacher" style="color:inherit">Teacher setup</a></p>
 </div>
 
-<script src="cards.js?v=20261210d"></script>
-<script src="lessons.js?v=20261210d"></script>
+<script src="cards.js?v=20261210e"></script>
+<script src="lessons.js?v=20261210e"></script>
 <script>
 {
 const L=window.LESSONS||[];
@@ -615,6 +623,22 @@ const LP=LS("les")||{};const saveLP=()=>LS("les",LP);
 const sayT=t=>speak({f:t.replace(/[↗↘]|\/\//g," "),b:""});
 const sbtn=t=>`<button class="ssay" data-t="${esc(t)}" aria-label="Listen">${ico}</button>`;
 const nrm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+function blockHTML(L,b,st){
+  const P=x=>{switch(x.t){
+    case "h":return `<h4 style="margin:16px 0 6px">${esc(x.x)}</h4>`;
+    case "p":return `<p>${esc(x.x)}</p>`;
+    case "box":return `<div class="hwbox" style="margin:8px 0">${esc(x.x)}</div>`;
+    case "ul":case "tips":return `<ul class="ticks">${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
+    case "ol":return `<ol class="wq">${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>`;
+    case "chips":return `<div class="moods">${x.items.map(i=>`<span>${esc(i)}</span>`).join("")}</div>`;
+    case "pics":return `<div class="wpics${x.narrow||x.pics.length===1?" one":""}">${x.pics.map(q=>`<img src="${esc(q[0])}" alt="${esc(q[1])}" loading="lazy">`).join("")}</div>`;
+    case "table":return `<div class="scroll"><table class="wtab"><tr>${x.head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${x.rows.map(r=>`<tr>${r.map((c,j)=>`<td>${j?esc(c):`<b>${esc(c)}</b>`}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    case "video":{const u=(L.videos||{})[x.n]||"";return /^https:\/\//.test(u)?`<a class="go" style="--k:var(--rose);display:inline-flex;text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener">▶ Watch TikTok video ${x.n}</a>`:`<div class="hwbox" style="margin:8px 0">🎬 <b>TikTok video ${x.n}</b>: your teacher will show it in the lesson. The link will appear here.</div>`}
+    case "mc":return `<div class="qz" data-mck="${esc(x.key)}">${x.items.map((q,j)=>{const ch=((st.mc||{})[x.key]||[])[j];return `<div class="qrow" data-j="${j}"><span>${esc(q.q)}</span><span class="bt" style="flex-wrap:wrap">${q.o.map((o,oi)=>`<button class="mini${ch===undefined?"":oi===q.a?" ok":oi===ch?" bad":""}" data-mo="${oi}">${esc(o)}</button>`).join("")}</span><span class="why">${ch===undefined?"":(ch===q.a?"Yes! ":"Not quite. ")+esc(q.why||"")}</span></div>`}).join("")}</div>`;
+    case "notes":return `<div class="plan${x.grid?" ngrid":""}" data-nk="${esc(x.key)}">${x.items.map((i,j)=>`<div><label for="${L.id}-${esc(x.key)}-${j}">${esc(i)}</label><textarea id="${L.id}-${esc(x.key)}-${j}" data-nj="${j}" rows="${x.grid?3:1}">${esc((((st.n||{})[x.key])||[])[j]||"")}</textarea></div>`).join("")}${x.send&&cfg.token?`<button class="go" style="--k:#7d5c63" data-nsend="${esc(x.key)}">Send to my teacher</button> <span class="nst" style="font-size:14px;color:var(--mute)"></span>`:""}</div>`;
+  }return ""};
+  return `<div class="blk"><h4><span>${esc(b.h)}</span></h4>${b.parts.map(P).join("")}</div>`;
+}
 function lessonHTML(L,i,latest){
   const k=L.id,st=LP[k]||(LP[k]={});
   let h=`<details class="les" data-k="${k}"${latest?" open":""}><summary><span class="num">Lesson ${L.n}</span><span class="meta">${esc(L.date)}${L.meta?" · "+esc(L.meta):""}</span><h3 class="t">${esc(L.title)}</h3><div class="open">Open the lesson ▾</div></summary>`;
@@ -623,11 +647,14 @@ function lessonHTML(L,i,latest){
   if(W){h+=`<div class="blk"><h4><span>Warm-up</span></h4>${W.pics?`<div class="wpics">${W.pics.map(x=>`<img src="${esc(x[0])}" alt="${esc(x[1])}" loading="lazy">`).join("")}</div>`:""}${W.qs?`<h4 style="margin:14px 0 6px">Let's talk</h4><ol class="wq">${W.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>`:""}`;
     if(W.game){const G2=W.game;h+=`<h4 style="margin:16px 0 6px">${esc(G2.title)}</h4><p>${esc(G2.text)}</p><div class="speech" style="text-align:center;font-family:'Abril Fatface',Georgia,serif;font-size:26px;color:var(--rose)">“${esc(G2.line)}”</div><div class="moods">${G2.moods.map(m=>`<span>${esc(m)}</span>`).join("")}</div><button class="go" style="--k:var(--rose)" data-mood>Pick a mood card for me</button> <b class="moodout" style="font-size:18px"></b>${G2.more?`<p style="margin-top:10px">Round 2: ${G2.more.map(x=>`<b>“${esc(x)}”</b>`).join(" and ")}</p>`:""}${G2.end?`<p><b>${esc(G2.end)}</b></p>`:""}${G2.twister?`<h4 style="margin:16px 0 6px">Round 3: brand tongue twister</h4><p>Say it slowly, then fast, then like a presenter on stage.</p><div class="qrow"><b style="font-size:18px">${esc(G2.twister)}</b><span class="bt">${sbtn(G2.twister)}</span></div>`:""}`}
     h+=`</div>`}
+  if(L.cover)h+=`<img class="cover" src="${esc(L.cover[0])}" alt="${esc(L.cover[1])}" loading="lazy">`;
+  if(L.top)h+=L.top.map(b=>blockHTML(L,b,st)).join("");
   if(L.steps)h+=`<div class="blk"><h4>What we do in this lesson</h4><ul class="ticks">${L.steps.map(s=>`<li><b>${esc(s[0])}${/[?!.]$/.test(s[0])?"":"."}</b> ${esc(s[1])}${s[2]?` <span style="color:var(--mute);white-space:nowrap">· ${esc(s[2])}</span>`:""}</li>`).join("")}</ul></div>`;
-  if(L.words)h+=`<div class="blk"><h4><span>Words</span> from the brand</h4><div class="pg${L.wordsPic?"":" nopic"}"><div class="scroll"><table class="wtab"><tr><th></th><th>Word</th><th>Stress</th><th>Українською</th></tr>${L.words.map(w=>`<tr><td>${sbtn(w[0])}</td><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</table></div>${L.wordsPic?`<img class="lpic" src="${esc(L.wordsPic[0])}" alt="${esc(L.wordsPic[1])}" loading="lazy">`:""}</div>${L.deck?`<button class="go" style="--k:var(--rose)" data-deck="${esc(L.deck)}">Practise these words in Flashcards</button>`:""}`;
+  if(L.words)h+=`<div class="blk"><h4><span>Words</span> from the brand</h4><div class="pg${L.wordsPic?"":" nopic"}"><div class="scroll"><table class="wtab"><tr><th></th><th>Word</th><th>Stress</th><th>Українською</th>${L.words[0][3]?"<th>Example</th>":""}</tr>${L.words.map(w=>`<tr><td>${sbtn(w[0])}</td><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td>${w[3]?`<td>${esc(w[3])} ${sbtn(w[3])}</td>`:""}</tr>`).join("")}</table></div>${L.wordsPic?`<img class="lpic" src="${esc(L.wordsPic[0])}" alt="${esc(L.wordsPic[1])}" loading="lazy">`:""}</div>${L.deck?`<button class="go" style="--k:var(--rose)" data-deck="${esc(L.deck)}">Practise these words in Flashcards</button>`:""}`;
   if(L.odd)h+=`<h4 style="margin:18px 0 6px">Odd One Out</h4><p style="font-size:14px;color:var(--mute)">Find the odd word and say why.</p><div class="qz">${L.odd.map((o,j)=>`<div class="qrow" data-odd="${j}"><span>${j+1}.</span><span class="bt" style="flex-wrap:wrap">${o[0].map(w=>`<button class="mini" data-ow="${esc(w)}">${esc(w)}</button>`).join("")}</span><span class="why"></span></div>`).join("")}</div>`;
   if(L.race)h+=`<h4 style="margin:18px 0 6px">Stress race</h4><p style="font-size:14px;color:var(--mute)">The stress is wrong! Say the word correctly as fast as you can, then check.</p><div class="qz">${L.race.map(r=>`<div class="qrow"><span style="text-decoration:line-through;color:#8a2622">${esc(r[0])}</span><span class="bt"><button class="mini" data-rev="${esc(r[1])}">Check</button></span><span class="why"></span></div>`).join("")}</div>`;
   if(L.words)h+=`</div>`;
+  if(L.blocks)h+=L.blocks.map(b=>blockHTML(L,b,st)).join("");
   if(L.speech){h+=`<div class="blk"><h4><span>Listen</span>: the speech</h4><p style="font-size:14px;color:var(--mute)">Tap a line to hear it, or play the whole speech. // means a pause.</p><button class="go" style="--k:var(--rose);margin:0 0 10px" data-all>▶ Play the whole speech</button><div class="speech">${L.speech.map(x=>`<span data-t="${esc(x)}">${esc(x)}</span>`).join(" <i>//</i> ")}</div>`;
     if(L.gist)h+=`<h4 style="margin:16px 0 6px">${esc(L.gist.q)}</h4><div class="qz" data-q="gist">${L.gist.o.map((o,j)=>`<div class="qrow"><span>${"abc"[j]}) ${esc(o)}</span><button class="mini" data-g="${j}">This one</button></div>`).join("")}</div>`;
     if(L.tf)h+=`<h4 style="margin:16px 0 6px">True or false?</h4><div class="qz" data-q="tf">${L.tf.map((t,j)=>`<div class="qrow" data-j="${j}"><span>${j+1}. ${esc(t[0])}</span><span class="bt"><button class="mini" data-tf="1">True</button><button class="mini" data-tf="0">False</button></span><span class="why"></span></div>`).join("")}</div>`;
@@ -647,7 +674,7 @@ function lessonHTML(L,i,latest){
     h+=`</div>`}
   if(L.tips)h+=`<div class="blk"><h4>Watch out</h4><ul class="ticks">${L.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
   if(L.reflect)h+=`<div class="blk plan"><h4><span>Reflection</span></h4><p>${esc(L.reflect.text)}</p>${L.reflect.starts.map((x,j)=>`<label for="${k}r${j}">${esc(x)}</label><textarea id="${k}r${j}" data-r="${j}" rows="1">${esc((st.r||[])[j]||"")}</textarea>`).join("")}</div>`;
-  if(L.homework)h+=`<div class="blk"><h4><span>Homework</span></h4><div class="hwbox">${esc(L.homework)}</div></div>`;
+  if(L.homework)h+=`<div class="blk"><h4><span>Homework</span></h4><div class="hwbox">${Array.isArray(L.homework)?`<b>${esc(L.homework[0])}</b><ul class="ticks" style="margin-top:6px">${L.homework.slice(1).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:esc(L.homework)}</div></div>`;
   return h+`</details>`;
 }
 function lessonsInit(){if(lesDone||!CL.length)return;lesDone=true;
@@ -665,6 +692,15 @@ function wireLesson(el,L){const k=L.id,st=LP[k];
       row.querySelector(".why").textContent=(ok?"Yes! ":"Not quite. ")+(it[1]?"True.":"False.")+(it[2]?" "+it[2]:"");return}
     if(t.closest("[data-mood]")&&L.warmup){const ms=L.warmup.game.moods;el.querySelector(".moodout").textContent="Your mood: "+ms[Math.floor(Math.random()*ms.length)]+". Say it! (don't tell your teacher)";return}
     const ow=t.closest("[data-ow]");if(ow){const row=ow.closest("[data-odd]"),o=L.odd[+row.dataset.odd],ok=ow.dataset.ow===o[1];row.querySelectorAll("[data-ow]").forEach(b=>b.className="mini"+(b.dataset.ow===o[1]&&ok?" ok":b===ow&&!ok?" bad":""));row.querySelector(".why").textContent=ok?"Yes! "+o[1]+": "+o[2]:"Not this one. Try again.";return}
+    const mo=t.closest("[data-mo]");if(mo){const box=mo.closest("[data-mck]"),key=box.dataset.mck,row=mo.closest(".qrow"),j=+row.dataset.j,part=findPart(L,"mc",key),q=part.items[j],oi=+mo.dataset.mo;
+      st.mc=st.mc||{};(st.mc[key]=st.mc[key]||[])[j]=oi;saveLP();
+      row.querySelectorAll("[data-mo]").forEach(b=>b.className="mini"+(+b.dataset.mo===q.a?" ok":b===mo&&oi!==q.a?" bad":""));
+      row.querySelector(".why").textContent=(oi===q.a?"Yes! ":"Not quite. ")+(q.why||"");
+      const ans=st.mc[key];if(part.send&&part.items.every((_,x)=>ans[x]!==undefined)&&!(st.mcs||{})[key]){st.mcs=st.mcs||{};st.mcs[key]=1;saveLP();const n=part.items.filter((q2,x)=>ans[x]===q2.a).length;
+        notify(`✏️ ${studentName()} · Lesson ${L.n} ${part.send}\nScore: ${n}/${part.items.length}`+(n<part.items.length?`\nMistakes:\n`+part.items.filter((q2,x)=>ans[x]!==q2.a).map(q2=>"• "+q2.q.replace("___",q2.o[q2.a])).join("\n"):"\nNo mistakes 🎉"))}
+      return}
+    const ns=t.closest("[data-nsend]");if(ns){const key=ns.dataset.nsend,part=findPart(L,"notes",key),v=((st.n||{})[key])||[];ns.disabled=true;
+      tgSend(`📝 ${studentName()} · Lesson ${L.n} ${part.send}\n`+part.items.map((x,j)=>`${x}\n   ${(v[j]||"—").trim()}`).join("\n")).then(ok=>{ns.parentNode.querySelector(".nst").textContent=ok?"Sent!":"Could not send. Try again.";ns.disabled=false});return}
     const rv=t.closest("[data-rev]");if(rv){rv.closest(".qrow").querySelector(".why").textContent="Stressed: "+rv.dataset.rev;return}
     const s=t.closest("[data-s]");if(s){const j=+s.parentNode.dataset.c,n=+s.dataset.s;(st.c=st.c||[])[j]=n;saveLP();s.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.s<=n));return}
     if(t.closest("[data-timer]"))timer(el,t.closest("[data-timer]"));
@@ -688,9 +724,11 @@ function wireLesson(el,L){const k=L.id,st=LP[k];
       qf.querySelectorAll(".gp").forEach(r=>{const j=+r.dataset.j,inp=r.querySelector("input"),ok=nrm(inp.value)===nrm(M[j][1]);inp.className=ok?"ok":"bad";r.querySelector("em").textContent=ok?"":"→ "+M[j][1];if(ok)n++;else wrong.push(M[j][1]+" (wrote: "+(inp.value.trim()||"nothing")+")")});
       qf.querySelector(".qmres").textContent=n+" / "+M.length+(n===M.length?" · Perfect!":"");
       notify(`❓ ${studentName()} · Lesson ${L.n} passive questions\nScore: ${n}/${M.length}`+(wrong.length?`\nMistakes:\n${wrong.map(w=>"• "+w).join("\n")}`:"\nNo mistakes 🎉"))}}
+  el.querySelectorAll("[data-nk] textarea").forEach(ta=>ta.addEventListener("input",()=>{const key=ta.closest("[data-nk]").dataset.nk;st.n=st.n||{};(st.n[key]=st.n[key]||[])[+ta.dataset.nj]=ta.value;saveLP()}));
   el.querySelectorAll("[data-r]").forEach(t=>t.addEventListener("input",()=>{(st.r=st.r||[])[+t.dataset.r]=t.value;saveLP()}));
   el.querySelectorAll("[data-p]").forEach(t=>t.addEventListener("input",()=>{(st.p=st.p||[])[+t.dataset.p]=t.value;saveLP()}));
 }
+function findPart(L,t,key){for(const b of [...(L.top||[]),...(L.blocks||[])])for(const p of b.parts)if(p.t===t&&p.key===key)return p;return {items:[]}}
 let tmI=null;
 function timer(el,b){const out=el.querySelector(".tm");if(tmI){clearInterval(tmI);tmI=null;b.textContent="Start 60 seconds";out.textContent="1:00";return}
   let left=60;b.textContent="Stop";tmI=setInterval(()=>{left--;out.textContent="0:"+String(Math.max(0,left)).padStart(2,"0");if(left<=0){clearInterval(tmI);tmI=null;b.textContent="Start 60 seconds";out.textContent="Time!"}},1000)}
