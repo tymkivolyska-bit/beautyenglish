@@ -1,4 +1,20 @@
 window.LESSONS=[
+{id:"rev10",t:"Lesson review · 10 Dec",u:"Your speech",c:"#d4627f",g:[
+{n:"Words from your speech",k:[
+["henna works", "продукція з хною", "Our henna works are certified."],
+["10 million", "10 мільйонів", "ten million = 10 000 000"],
+["smoothed", "розгладжений", "Say /smuːðd/, one syllable."],
+["low-income countries", "країни з низьким доходом", "Not “low-cost countries”."],
+["My voice shakes.", "Мій голос тремтить.", ""],
+["a confident voice", "впевнений голос", "Breathe and slow down."],
+["a quote", "цитата", ""],
+["the power of influence", "сила впливу", ""],
+["influencers", "інфлюенсери, блогери", ""],
+["important topics", "важливі теми", ""],
+["famine", "голод", ""],
+["relationships", "стосунки", ""],
+["attitude to women", "ставлення до жінок", ""],
+["to speak up", "висловлюватися, говорити відкрито", ""]]}]},
 {id:"recap",t:"My 2026 recap",u:"Lesson 2 · 10 Dec",c:"#7a4fb3",g:[
 {n:"Talking about a year",k:[
 ["a year recap","підсумки року","Stress: a YEAR REcap · I'm going to post a year recap."],
