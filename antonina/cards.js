@@ -19,7 +19,13 @@ window.LESSONS=[
 ["The tweezers ___ of medical steel. (make)","The tweezers are made of medical steel.","make → made"],
 ["Orders over 1500 UAH ___ for free. (deliver)","Orders over 1500 UAH are delivered for free."],
 ["The hair structure ___. (change)","The hair structure is changed.","Lamination step 1 · LIFT"],
-["The hair ___. (fix)","The hair is fixed.","Lamination step 2 · FIX & VOLUME"]]}]},
+["The hair ___. (fix)","The hair is fixed.","Lamination step 2 · FIX & VOLUME"]]},
+{n:"Passive questions",k:[
+["___ the tweezers made of steel?","Are the tweezers made of steel?","Move is / are to the front."],
+["___ orders sent abroad?","Are orders sent abroad?"],
+["___ each product tested?","Is each product tested?"],
+["How ___ the hair fixed?","How is the hair fixed?"],
+["___ the henna certified? Yes, it is.","Is the henna certified? Yes, it is.","↗ question, ↘ answer"]]}]},
 {id:"beauty",t:"Summer beauty routine",u:"Vocabulary · June",c:"#d9577f",g:[
 {n:"Skin and glow",k:[
 ["SPF / sunscreen","сонцезахисний крем","/ˈsʌnskriːn/ · Never skip SPF in summer, even on cloudy days."],
