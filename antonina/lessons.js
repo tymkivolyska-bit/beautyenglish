@@ -142,5 +142,5 @@ window.CLASS_LESSONS=[
    {t:"h",x:"Proud moment"},
    {t:"notes",key:"proud",items:["Today I'm proud of myself because…"]}]}],
  homework:["Choose one:","Make a 2026 recap for OKO (a Reel, a carousel or stories) with an English caption of 3–5 sentences. Use the past simple, the present perfect and going to.","Or, if you don't want to post: write the recap as a private note (8–10 sentences: 3 wins, 1 lesson, 2 firsts, 1 “not yet” and your forecast for 2027) and send it to your teacher."],
- videos:{1:"",2:""}}
+ videos:{1:"https://vt.tiktok.com/ZSGNhL9v4/",2:"https://vt.tiktok.com/ZSGNhXeKN/"}}
 ];
