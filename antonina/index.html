@@ -206,6 +206,11 @@ p{margin:0 0 12px}
 .wq{margin:0;padding-left:22px;display:grid;gap:6px}
 .moods{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .moods span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:20px;align-items:start}
+.pg.nopic{grid-template-columns:minmax(0,1fr)}
+.lpic{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:6px solid var(--soft);display:block}
+.lpic.wide{max-width:420px;aspect-ratio:4/5;margin:6px 0 12px}
+@media(max-width:700px){.pg{grid-template-columns:minmax(0,1fr)}.pg .lpic{max-width:320px;aspect-ratio:4/5}}
 .hwbox{background:var(--soft);border-radius:14px;padding:14px 16px}
 @media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}.match .gp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.lesson{grid-template-columns:minmax(0,1fr)}}
@@ -358,8 +363,8 @@ p{margin:0 0 12px}
   <p class="foot">OKO lash &amp; brow · Beauty English A2 · <a href="#teacher" style="color:inherit">Teacher setup</a></p>
 </div>
 
-<script src="cards.js?v=20261210b"></script>
-<script src="lessons.js?v=20261210b"></script>
+<script src="cards.js?v=20261210c"></script>
+<script src="lessons.js?v=20261210c"></script>
 <script>
 {
 const L=window.LESSONS||[];
@@ -615,7 +620,7 @@ function lessonHTML(L,i,latest){
     if(W.game){const G2=W.game;h+=`<h4 style="margin:16px 0 6px">${esc(G2.title)}</h4><p>${esc(G2.text)}</p><div class="speech" style="text-align:center;font-family:'Abril Fatface',Georgia,serif;font-size:26px;color:var(--rose)">“${esc(G2.line)}”</div><div class="moods">${G2.moods.map(m=>`<span>${esc(m)}</span>`).join("")}</div><button class="go" style="--k:var(--rose)" data-mood>Pick a mood card for me</button> <b class="moodout" style="font-size:18px"></b>${G2.more?`<p style="margin-top:10px">Round 2: ${G2.more.map(x=>`<b>“${esc(x)}”</b>`).join(" and ")}</p>`:""}${G2.end?`<p><b>${esc(G2.end)}</b></p>`:""}`}
     h+=`</div>`}
   if(L.steps)h+=`<div class="blk"><h4>What we do in this lesson</h4><ul class="ticks">${L.steps.map(s=>`<li><b>${esc(s[0])}${/[?!.]$/.test(s[0])?"":"."}</b> ${esc(s[1])}</li>`).join("")}</ul></div>`;
-  if(L.words)h+=`<div class="blk"><h4><span>Words</span> from the brand</h4><div class="scroll"><table class="wtab"><tr><th></th><th>Word</th><th>Stress</th><th>Українською</th></tr>${L.words.map(w=>`<tr><td>${sbtn(w[0])}</td><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</table></div>${L.deck?`<button class="go" style="--k:var(--rose)" data-deck="${esc(L.deck)}">Practise these words in Flashcards</button>`:""}</div>`;
+  if(L.words)h+=`<div class="blk"><h4><span>Words</span> from the brand</h4><div class="pg${L.wordsPic?"":" nopic"}"><div class="scroll"><table class="wtab"><tr><th></th><th>Word</th><th>Stress</th><th>Українською</th></tr>${L.words.map(w=>`<tr><td>${sbtn(w[0])}</td><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</table></div>${L.wordsPic?`<img class="lpic" src="${esc(L.wordsPic[0])}" alt="${esc(L.wordsPic[1])}" loading="lazy">`:""}</div>${L.deck?`<button class="go" style="--k:var(--rose)" data-deck="${esc(L.deck)}">Practise these words in Flashcards</button>`:""}</div>`;
   if(L.speech){h+=`<div class="blk"><h4><span>Listen</span>: the speech</h4><p style="font-size:14px;color:var(--mute)">Tap a line to hear it, or play the whole speech. // means a pause.</p><button class="go" style="--k:var(--rose);margin:0 0 10px" data-all>▶ Play the whole speech</button><div class="speech">${L.speech.map(x=>`<span data-t="${esc(x)}">${esc(x)}</span>`).join(" <i>//</i> ")}</div>`;
     if(L.gist)h+=`<h4 style="margin:16px 0 6px">${esc(L.gist.q)}</h4><div class="qz" data-q="gist">${L.gist.o.map((o,j)=>`<div class="qrow"><span>${"abc"[j]}) ${esc(o)}</span><button class="mini" data-g="${j}">This one</button></div>`).join("")}</div>`;
     if(L.tf)h+=`<h4 style="margin:16px 0 6px">True or false?</h4><div class="qz" data-q="tf">${L.tf.map((t,j)=>`<div class="qrow" data-j="${j}"><span>${j+1}. ${esc(t[0])}</span><span class="bt"><button class="mini" data-tf="1">True</button><button class="mini" data-tf="0">False</button></span><span class="why"></span></div>`).join("")}</div>`;
@@ -623,7 +628,7 @@ function lessonHTML(L,i,latest){
   const G=L.grammar;
   if(G){h+=`<div class="blk"><h4><span>Grammar</span>: ${esc(G.title)}</h4><div class="lgrid"><div><ul class="ticks">${G.examples.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ul>${G.meaning?`<p style="margin-top:10px">${G.meaning.map(esc).join(" ")}</p>`:""}</div><div><div class="scroll"><table class="gt">${G.table.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>${G.pron?`<p style="font-size:15px">${G.pron.map(esc).join(" · ")}</p>`:""}</div></div>`;
     if(G.practice)h+=`<h4 style="margin:16px 0 4px">Put the verb in the passive</h4><form data-gp>${G.practice.map((x,j)=>{const [a,b]=x[0].split("___");return `<div class="gp" data-j="${j}"><span>${j+1}. ${esc(a)}</span><input aria-label="answer ${j+1}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc((st.gp||[])[j]||"")}"><span>${esc(b)}</span><em></em></div>`}).join("")}<button class="go" style="--k:var(--rose)" type="submit">Check my answers</button> <span class="gpres" style="font-weight:700"></span></form>`;
-    if(G.match){const opts=G.match.items.map(x=>x[1]);h+=`<h4 style="margin:18px 0 4px">${esc(G.match.title)}</h4><div class="match">${G.match.items.map((x,j)=>`<div class="gp"><b>${esc(x[0])}</b><select data-m="${j}"><option value="">Choose…</option>${opts.map(o=>`<option${(st.m||[])[j]===o?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("")}<p class="mres" style="font-weight:700;margin-top:8px"></p></div>`}
+    if(G.match){const opts=G.match.items.map(x=>x[1]);h+=`<h4 style="margin:18px 0 4px">${esc(G.match.title)}</h4>${G.match.pic?`<img class="lpic wide" src="${esc(G.match.pic[0])}" alt="${esc(G.match.pic[1])}" loading="lazy">`:""}<div class="match">${G.match.items.map((x,j)=>`<div class="gp"><b>${esc(x[0])}</b><select data-m="${j}"><option value="">Choose…</option>${opts.map(o=>`<option${(st.m||[])[j]===o?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("")}<p class="mres" style="font-weight:700;margin-top:8px"></p></div>`}
     h+=`</div>`}
   if(L.voice)h+=`<div class="blk"><h4><span>Voice</span> toolkit</h4><div class="scroll"><table class="wtab"><tr><th></th><th>Tool</th><th>What</th><th>Example</th></tr>${L.voice.map(v=>`<tr><td>${sbtn(v[2])}</td><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td><td>${esc(v[2])}</td></tr>`).join("")}</table></div>
     ${L.stress?`<h4 style="margin:16px 0 4px">Find the stress</h4><p style="font-size:14px;color:var(--mute)">Say each line, decide which words are stressed, then check.</p><div class="qz">${L.stress.map(x=>`<div class="qrow"><span>${esc(x[0])}</span><span class="bt">${sbtn(x[0])}<button class="mini" data-rev="${esc(x[1])}">Check</button></span><span class="why"></span></div>`).join("")}</div>`:""}</div>`;
