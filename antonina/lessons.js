@@ -10,8 +10,12 @@ window.CLASS_LESSONS=[
       "Vocabulary: words for OKO's products and brand values.",
       "Listening: the main idea and details of a short brand talk."],
  why:"You promote OKO Lash&Brow, so you need English for beauty expos, Instagram Lives and meetings with salons.",
+ warmup:{
+  pics:[["img/l1-voice-shakes.jpg","Speak your mind even if your voice shakes"],["img/l1-voice-power.jpg","“Your voice is power. Use it.”"]],
+  qs:["Look at the two quotes. Which one do you like more? Why?","What does “your voice shakes” mean? When does your voice shake?","Do you agree that your voice is power? How do you use your voice in your work at OKO?","Think of a woman who speaks with a confident voice. Who is she? Why do you like how she speaks?"],
+  game:{title:"One Line, Five Voices",text:"Say the OKO slogan in different moods. Your teacher guesses the mood. Don't change the words, only your voice!",line:"From masters to masters.",more:["Welcome to OKO!","Our new tweezers are here!"],moods:["excited","sleepy","nervous","confident","whispering a secret","surprised"],end:"Which voice is best on a stage? Why?"}},
  steps:[
-  ["One Line, Five Voices","Say the OKO slogan “From masters to masters.” in different moods: excited, sleepy, nervous, confident, whispering a secret, surprised. The best voice on a stage is confident and friendly."],
+  ["Warm-up","Two quotes about your voice, then “One Line, Five Voices”: say the OKO slogan in different moods."],
   ["Where do you speak?","A beauty expo stand, an Instagram Live, a masterclass for brow artists, a meeting with a salon owner: how scary is each one, from 1 to 5?"],
   ["Words from the brand","Ten words for OKO's products and values, with the stressed syllable."],
   ["Toma's expo speech","Listen for the main idea, then for details."],

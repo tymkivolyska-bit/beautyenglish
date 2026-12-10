@@ -201,6 +201,11 @@ p{margin:0 0 12px}
 .stars button.on{color:#e0a526}
 .timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
 .timer b{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:40px;color:var(--rose);font-variant-numeric:tabular-nums;min-width:2.4em}
+.wpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:620px}
+.wpics img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;border:6px solid var(--soft)}
+.wq{margin:0;padding-left:22px;display:grid;gap:6px}
+.moods{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.moods span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14px}
 .hwbox{background:var(--soft);border-radius:14px;padding:14px 16px}
 @media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}.match .gp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.lesson{grid-template-columns:minmax(0,1fr)}}
@@ -605,6 +610,10 @@ function lessonHTML(L,i,latest){
   const k=L.id,st=LP[k]||(LP[k]={});
   let h=`<details class="les" data-k="${k}"${latest?" open":""}><summary><span class="num">Lesson ${L.n}</span><span class="meta">${esc(L.date)}${L.meta?" · "+esc(L.meta):""}</span><h3 class="t">${esc(L.title)}</h3><div class="open">Open the lesson ▾</div></summary>`;
   h+=`<div class="lgrid"><div><h4 style="margin:10px 0 6px">Aim</h4><p>${esc(L.aim)}</p>${L.why?`<p style="color:var(--mute)">${esc(L.why)}</p>`:""}</div><div>${L.sub?`<h4 style="margin:10px 0 6px">We also work on</h4><ul class="ticks">${L.sub.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></div>`;
+  const W=L.warmup;
+  if(W){h+=`<div class="blk"><h4><span>Warm-up</span></h4>${W.pics?`<div class="wpics">${W.pics.map(x=>`<img src="${esc(x[0])}" alt="${esc(x[1])}" loading="lazy">`).join("")}</div>`:""}${W.qs?`<h4 style="margin:14px 0 6px">Let's talk</h4><ol class="wq">${W.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>`:""}`;
+    if(W.game){const G2=W.game;h+=`<h4 style="margin:16px 0 6px">${esc(G2.title)}</h4><p>${esc(G2.text)}</p><div class="speech" style="text-align:center;font-family:'Abril Fatface',Georgia,serif;font-size:26px;color:var(--rose)">“${esc(G2.line)}”</div><div class="moods">${G2.moods.map(m=>`<span>${esc(m)}</span>`).join("")}</div><button class="go" style="--k:var(--rose)" data-mood>Pick a mood card for me</button> <b class="moodout" style="font-size:18px"></b>${G2.more?`<p style="margin-top:10px">Round 2: ${G2.more.map(x=>`<b>“${esc(x)}”</b>`).join(" and ")}</p>`:""}${G2.end?`<p><b>${esc(G2.end)}</b></p>`:""}`}
+    h+=`</div>`}
   if(L.steps)h+=`<div class="blk"><h4>What we do in this lesson</h4><ul class="ticks">${L.steps.map(s=>`<li><b>${esc(s[0])}${/[?!.]$/.test(s[0])?"":"."}</b> ${esc(s[1])}</li>`).join("")}</ul></div>`;
   if(L.words)h+=`<div class="blk"><h4><span>Words</span> from the brand</h4><div class="scroll"><table class="wtab"><tr><th></th><th>Word</th><th>Stress</th><th>Українською</th></tr>${L.words.map(w=>`<tr><td>${sbtn(w[0])}</td><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</table></div>${L.deck?`<button class="go" style="--k:var(--rose)" data-deck="${esc(L.deck)}">Practise these words in Flashcards</button>`:""}</div>`;
   if(L.speech){h+=`<div class="blk"><h4><span>Listen</span>: the speech</h4><p style="font-size:14px;color:var(--mute)">Tap a line to hear it, or play the whole speech. // means a pause.</p><button class="go" style="--k:var(--rose);margin:0 0 10px" data-all>▶ Play the whole speech</button><div class="speech">${L.speech.map(x=>`<span data-t="${esc(x)}">${esc(x)}</span>`).join(" <i>//</i> ")}</div>`;
@@ -639,6 +648,7 @@ function wireLesson(el,L){const k=L.id,st=LP[k];
     const tf=t.closest("[data-tf]");if(tf){const row=tf.closest(".qrow"),it=L.tf[+row.dataset.j],ans=tf.dataset.tf==="1",ok=ans===it[1];
       row.querySelectorAll("[data-tf]").forEach(b=>b.className="mini"+((b.dataset.tf==="1")===it[1]?" ok":b===tf?" bad":""));
       row.querySelector(".why").textContent=(ok?"Yes! ":"Not quite. ")+(it[1]?"True.":"False.")+(it[2]?" "+it[2]:"");return}
+    if(t.closest("[data-mood]")&&L.warmup){const ms=L.warmup.game.moods;el.querySelector(".moodout").textContent="Your mood: "+ms[Math.floor(Math.random()*ms.length)]+". Say it! (don't tell your teacher)";return}
     const rv=t.closest("[data-rev]");if(rv){rv.closest(".qrow").querySelector(".why").textContent="Stressed: "+rv.dataset.rev;return}
     const s=t.closest("[data-s]");if(s){const j=+s.parentNode.dataset.c,n=+s.dataset.s;(st.c=st.c||[])[j]=n;saveLP();s.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.s<=n));return}
     if(t.closest("[data-timer]"))timer(el,t.closest("[data-timer]"));
