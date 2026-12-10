@@ -1,0 +1,40 @@
+/* Antonina's lessons, in order (Lesson 1 first). The page shows the newest one open at the top.
+   To add a lesson, copy the Lesson 1 block, change the id (l2, l3 ...) and fill it in.
+   Every field except id, n, title, date and aim is optional: leave out what a lesson doesn't have.
+   Words for the lesson go in cards.js as their own topic, so they appear in Flashcards and Test. */
+window.CLASS_LESSONS=[
+{id:"l1",n:1,date:"10 Dec 2026",title:"Use Your Voice Effectively: OKO on Stage",
+ meta:"A2 · Beauty English · 60 minutes · one-to-one",
+ aim:"Give a short public talk about your brand, using stress, pauses and the right intonation.",
+ sub:["Grammar: present simple passive (is / are + V3) to describe the products: “Our products are made by masters.”",
+      "Vocabulary: words for OKO's products and brand values.",
+      "Listening: the main idea and details of a short brand talk."],
+ why:"You promote OKO Lash&Brow, so you need English for beauty expos, Instagram Lives and meetings with salons.",
+ steps:[
+  ["One Line, Five Voices","Say the OKO slogan “From masters to masters.” in different moods: excited, sleepy, nervous, confident, whispering a secret, surprised. The best voice on a stage is confident and friendly."],
+  ["Where do you speak?","A beauty expo stand, an Instagram Live, a masterclass for brow artists, a meeting with a salon owner: how scary is each one, from 1 to 5?"],
+  ["Words from the brand","Ten words for OKO's products and values, with the stressed syllable."],
+  ["Toma's expo speech","Listen for the main idea, then for details."],
+  ["Present simple passive","How to describe products: is / are + V3."],
+  ["Voice toolkit","Stress, pauses, falling and rising intonation, lists."],
+  ["My 1-minute OKO pitch","Plan your own talk, then say it “on stage” in 60 seconds."]],
+ words:[["brow artist","BROW artist","бровіст/ка"],["lamination","lamiNAtion","ламінування"],["henna","HENna","хна"],["tweezers","TWEEzers","пінцет"],["brush","BRUSH","пензлик"],["silicone shield","SIlicone SHIELD","силіконовий валик"],["sachet","SAchet","саше"],["wholesale","WHOLEsale","опт"],["certified","CERtified","сертифікований"],["cruelty-free","CRUELty-free","не тестується на тваринах"]],
+ deck:"stage",
+ speech:["Hello everyone! My name is Toma, and I'm the owner of OKO Lash&Brow.","We are a Ukrainian brand from Odesa.","Our motto is “From masters to masters.”","Our products are made by masters, for masters.","We have henna for brows, a three-step lamination system, brushes and tweezers.","Our henna is mixed with water, a booster or a mineral solution.","Each product is tested before it goes on sale.","And we are cruelty-free: our products are not tested on animals.","Our tweezers are made of medical steel.","We deliver all over Ukraine, and we ship abroad.","Do you want beautiful brows? ↗ Come to our stand!","Thank you!"],
+ gist:{q:"Choose the best title for the speech.",o:["A new salon in Odesa","Meet OKO: products for brow and lash masters","How to become a brow artist"],a:1},
+ tf:[["OKO is a brand from Kyiv.",false,"It's from Odesa."],["The products are made by masters.",true],["The henna is mixed with milk.",false,"It's mixed with water, a booster or a mineral solution."],["The products are tested on animals.",false,"They are cruelty-free."],["Toma asks the audience a question.",true,"“Do you want beautiful brows?”"]],
+ grammar:{
+  title:"Present simple passive",
+  examples:["Our products are made by masters.","Each product is tested.","The henna is mixed with water."],
+  meaning:["The sentence is about the product, not the person.","Who tests it is not important: the product is.","It's a fact. It always happens."],
+  table:[["+","The henna","is","mixed"],["+","Our products","are","made"],["–","Our products","are not","tested on animals"],["?","Is","the henna","certified?"]],
+  pron:["“are” is weak: /ə/ → products-ə-made","“it's made” links together"],
+  practice:[["The henna ___ (mix) with water.","is mixed"],["Our products ___ (sell) in Ukraine and abroad.","are sold"],["Each product ___ (test) before sale.","is tested"],["The tweezers ___ (make) of medical steel.","are made"],["The products ___ (not test) on animals.","are not tested|aren't tested"],["Orders over 1500 UAH ___ (deliver) for free.","are delivered"]],
+  match:{title:"The lamination system: match each step to its sentence",items:[["Step 1 · LIFT","The hair structure is changed."],["Step 2 · FIX & VOLUME","The hair is fixed."],["Step 3 · CARE & RECOVERY","The hair is smoothed and the shine is restored."]]}},
+ voice:[["Stress","Say the important words louder and longer","Our PRODUCTS are MADE by MASTERS."],["Pause //","Stop briefly between ideas","We are a Ukrainian brand // from Odesa."],["Fall ↘","Statements and facts","Our henna is certified ↘"],["Rise ↗","Yes / no questions to the audience","Do you want beautiful brows? ↗"],["List ↗ ↗ ↘","Rise on each item, fall on the last","henna ↗, brushes ↗ and tweezers ↘"]],
+ stress:[["Our products are made by masters.","products, made, masters"],["Do you want beautiful brows?","want, beautiful, brows"],["Come to our stand!","come, stand"],["We have henna, brushes and tweezers.","henna, brushes, tweezers"]],
+ planner:["Hello and who I am","What OKO is (where from, motto)","Two products, using the passive (is made / is mixed / are tested…)","Why OKO? (cruelty-free, certified, tested)","A question for the audience ↗","Call to action and thank you ↘"],
+ checklist:["Stress on key words","Pauses between ideas","Falling intonation on facts","Rising intonation on the question","At least two passive sentences","Eye contact and smile"],
+ tips:["Don't forget “be”: not “The henna mixed with water” but the-henna-IS-mixed.","Sound like a star, not a robot: say it big first, then calmer.","Nervous? Practise with notes first, then with keywords only.","Say “are” short and weak: /ə/."],
+ homework:"Record a one-minute Instagram Story in English about one OKO product. Use three passive sentences and one question to your followers ↗. Send it to your teacher."}
+];

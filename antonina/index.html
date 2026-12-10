@@ -156,6 +156,53 @@ p{margin:0 0 12px}
 .tests td,.tests th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
 .tests td:last-child,.tests th:last-child{text-align:right;white-space:nowrap}
 .foot{text-align:center;font-size:13px;color:var(--mute);margin:16px 0 0}
+.les{border:1.5px solid var(--line);border-top:12px solid var(--rose);border-radius:18px;padding:clamp(16px,2.6vw,26px);margin-top:16px}
+.les>summary{cursor:pointer;list-style:none}
+.les>summary::-webkit-details-marker{display:none}
+.les .num{display:inline-block;background:var(--rose);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;margin-right:8px}
+.les h3.t{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.1;color:var(--rose);margin:8px 0 4px}
+.les .meta{font-size:14px;color:var(--mute)}
+.les .open{font-size:14px;color:var(--rose);font-weight:700;margin-top:6px}
+.les[open] .open{display:none}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px}
+.blk{border-top:1.5px dashed var(--line);padding-top:14px;margin-top:18px}
+.blk h4{font-size:18px;margin:0 0 8px;color:var(--ink)}
+.blk h4 span{color:var(--rose)}
+.wtab{width:100%;border-collapse:collapse;font-size:15px}
+.wtab td,.wtab th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.wtab th{font-size:13px;color:var(--mute);font-weight:500}
+.ssay{border:0;background:var(--soft);color:var(--rose);border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.ssay svg{width:18px;height:18px}
+.speech{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.7}
+.speech span{cursor:pointer;border-radius:6px}
+.speech span:hover,.speech span.on{background:color-mix(in srgb,var(--rose) 22%,transparent)}
+.speech i{color:var(--rose);font-style:normal;font-weight:700;margin:0 4px}
+.qz{display:grid;gap:8px;margin:10px 0}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.qrow .bt{display:flex;gap:6px}
+.mini{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer;min-height:38px}
+.mini.ok{background:#2e8b57;border-color:#2e8b57;color:#fff}
+.mini.bad{background:#d9534f;border-color:#d9534f;color:#fff}
+.why{width:100%;font-size:14px;color:var(--mute)}
+.gp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.gp input{font:inherit;font-size:16px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);width:11em;max-width:100%}
+.gp input.ok{border-color:#2e8b57;background:#e3f4ea;color:#1d5c39}
+.gp input.bad{border-color:#d9534f;background:#fde7e6;color:#8a2622}
+.gp em{font-style:normal;font-size:14px;color:#8a2622}
+.gt{border-collapse:collapse;font-size:15px;margin:6px 0}
+.gt td{padding:5px 10px;border:1px solid var(--line)}
+.gt td:nth-child(3){color:var(--rose);font-weight:700}
+.match select{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);width:100%}
+.match .gp{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px}
+.plan textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;min-height:44px}
+.plan label{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.stars{display:flex;gap:2px}
+.stars button{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--line);padding:4px}
+.stars button.on{color:#e0a526}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.timer b{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:40px;color:var(--rose);font-variant-numeric:tabular-nums;min-width:2.4em}
+.hwbox{background:var(--soft);border-radius:14px;padding:14px 16px}
+@media(max-width:760px){.lgrid{grid-template-columns:minmax(0,1fr)}.match .gp{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.lesson{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.acts{grid-template-columns:minmax(0,1fr)}.act{min-height:0}.opts{grid-template-columns:minmax(0,1fr)}.lrow{grid-template-columns:minmax(0,1fr) max-content}.lrow .track{grid-column:1/-1;order:3}.dlab span:nth-child(even){visibility:hidden}.stats .st b{font-size:20px}.hw{min-height:0}}
 @media(prefers-reduced-motion:reduce){.card.on .back{animation:none}}
@@ -170,6 +217,7 @@ p{margin:0 0 12px}
     <p class="sub">A2 lessons for the owner of OKO lash &amp; brow studio</p>
     <nav id="nav">
       <button data-v="about" aria-pressed="true">About &amp; homework</button>
+      <button data-v="lessons" aria-pressed="false">Lessons</button>
       <button data-v="autumn" aria-pressed="false">This autumn</button>
       <button data-v="cards" aria-pressed="false">Flashcards</button>
       <button data-v="test" aria-pressed="false">Test</button>
@@ -200,7 +248,9 @@ p{margin:0 0 12px}
       </div>
       <div class="hw" id="hw">
         <h2>Homework</h2>
-        <div class="from">From Lesson 4 · Check into a hotel</div>
+        <div class="from">From Lesson 1 · OKO on Stage · 10 Dec</div>
+        <div class="task" data-h="l1hw"><input type="checkbox" id="l1hw"><label for="l1hw"><b>1.</b> Record a one-minute Instagram Story in English about one OKO product. Use three passive sentences and one question to your followers ↗. Send it to your teacher.</label></div>
+        <div class="from" style="margin:12px 0 4px">Earlier · Lesson 4 · Check into a hotel</div>
         <div class="task" data-h="hw1"><input type="checkbox" id="hw1"><label for="hw1"><b>1.</b> Do the hotel exercise online: <a href="https://learningapps.org/watch?v=peredi9oa23" target="_blank" rel="noopener">open task 1</a></label></div>
         <div class="task" data-h="hw2"><input type="checkbox" id="hw2"><label for="hw2"><b>2.</b> Do the second hotel exercise: <a href="https://learningapps.org/watch?v=pd87kvcw323" target="_blank" rel="noopener">open task 2</a></label></div>
         <div class="task" data-h="hw3"><input type="checkbox" id="hw3"><label for="hw3"><b>3.</b> Imagine your dream holiday. Where would you go, with whom, and what kind of accommodation would you choose? Write a conversation with a hotel receptionist with as many details as you can.</label></div>
@@ -208,6 +258,12 @@ p{margin:0 0 12px}
         <div class="hwnote" id="hwnote">Tick each task when it's done.</div>
       </div>
     </div>
+  </section>
+
+  <section class="panel" id="lessons" hidden>
+    <h2>Our lessons</h2>
+    <p>Each lesson with its aim, the words, the texts and exercises to practise again. The newest lesson is at the top.</p>
+    <div id="lesList"></div>
   </section>
 
   <section class="panel" id="autumn" hidden>
@@ -298,6 +354,7 @@ p{margin:0 0 12px}
 </div>
 
 <script src="cards.js"></script>
+<script src="lessons.js"></script>
 <script>
 {
 const L=window.LESSONS||[];
@@ -341,18 +398,18 @@ function frame(){
 const fro=new ResizeObserver(frame);fro.observe($("hero"));
 
 /* --- views --- */
-const VIEWS=["about","autumn","cards","test","progress","teacher"];
+const VIEWS=["about","lessons","autumn","cards","test","progress","teacher"];
 function view(v,push){if(!VIEWS.includes(v))v="about";ui.view=v;saveUi();VIEWS.forEach(x=>$(x).hidden=x!==v);
   document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
   if(push&&location.hash!=="#"+v)try{history.replaceState(null,"","#"+v)}catch(e){}
-  if(v==="progress")report();if(v==="teacher")teacher();if(v==="test"&&!EX)intro();if(v==="cards")render()}
+  if(v==="progress")report();if(v==="lessons")lessonsInit();if(v==="teacher")teacher();if(v==="test"&&!EX)intro();if(v==="cards")render()}
 $("nav").onclick=e=>{const b=e.target.closest("[data-v]");if(b)view(b.dataset.v,true)};
 addEventListener("hashchange",()=>{if(readJoin()){tgNote();flush();view("about");return}view(location.hash.slice(1))});
 document.querySelectorAll(".go").forEach(b=>b.onclick=()=>{ui.l=b.dataset.l;ui.g="all";extra=false;saveUi();buildQueue();view("cards",true);scrollTo({top:0})});
 
 /* --- homework --- */
-function hwRender(){let n=0;document.querySelectorAll(".task").forEach(t=>{const on=!!(H[t.dataset.h]&&H[t.dataset.h].done);t.querySelector("input").checked=on;t.classList.toggle("done",on);if(on)n++});
-  $("hwnote").textContent=n===4?"All done. Bravo!":n?n+" of 4 done. Keep going!":"Tick each task when it's done."}
+function hwRender(){let n=0;const N=document.querySelectorAll(".task").length;document.querySelectorAll(".task").forEach(t=>{const on=!!(H[t.dataset.h]&&H[t.dataset.h].done);t.querySelector("input").checked=on;t.classList.toggle("done",on);if(on)n++});
+  $("hwnote").textContent=n===N?"All done. Bravo!":n?n+" of "+N+" done. Keep going!":"Tick each task when it's done."}
 $("hw").addEventListener("change",e=>{const t=e.target.closest(".task");if(!t)return;const r={done:e.target.checked,t:Date.now()};H[t.dataset.h]=r;LS("h",H);hwRender();if(r.done)notify("✅ "+studentName()+" finished homework:\n"+t.querySelector("label").textContent.replace(/\s+/g," ").trim())});
 
 /* --- spaced repetition --- */
@@ -496,7 +553,7 @@ function report(){
   const fmt=k=>{const [y,m,d]=k.split("-");return new Date(+y,m-1,+d).toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
   const hwDone=Object.values(H).filter(h=>h.done).length;
   $("progress").innerHTML=`<h2>My progress</h2><div style="color:var(--mute);font-size:14px">${last?"Last studied on "+esc(fmt(last))+".":"No study sessions yet. Start with the Flashcards tab."} Saved on this device.</div>
-  <div class="kpis"><div class="st"><b>${seen.length}</b><span>words started of ${ALL.length}</span></div><div class="st"><b>${lrn.length}</b><span>learned (3+ days)</span></div><div class="st"><b>${mast.length}</b><span>mastered (2+ weeks)</span></div><div class="st"><b>${streak}</b><span>day streak</span></div><div class="st"><b>${studyDays}</b><span>days studied</span></div><div class="st"><b>${mins}</b><span>minutes in total</span></div><div class="st"><b>${due}</b><span>due for review</span></div><div class="st"><b>${hwDone} / 4</b><span>homework done</span></div></div>
+  <div class="kpis"><div class="st"><b>${seen.length}</b><span>words started of ${ALL.length}</span></div><div class="st"><b>${lrn.length}</b><span>learned (3+ days)</span></div><div class="st"><b>${mast.length}</b><span>mastered (2+ weeks)</span></div><div class="st"><b>${streak}</b><span>day streak</span></div><div class="st"><b>${studyDays}</b><span>days studied</span></div><div class="st"><b>${mins}</b><span>minutes in total</span></div><div class="st"><b>${due}</b><span>due for review</span></div><div class="st"><b>${hwDone} / ${document.querySelectorAll(".task").length}</b><span>homework done</span></div></div>
   <h3>Cards reviewed, last 14 days</h3><div class="days">${rows.map(r=>`<div class="day"><em>${r.rv||""}</em><i style="height:${r.rv/max*100}%"></i></div>`).join("")}</div><div class="dlab">${keys.map(k=>`<span>${+k.slice(8)}</span>`).join("")}</div>
   <h3>By topic</h3><div class="legend"><span><i style="background:#2e8b57"></i>learned</span><span><i style="background:#e0a526"></i>still learning</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>not started</span></div>
   ${L.map(l=>{const cs=ALL.filter(c=>c.l===l),a=cs.filter(c=>learned(P[c.id])).length,s=cs.filter(c=>P[c.id]).length-a;return `<div class="lrow"><span>${esc(l.t)}</span><div class="track"><b style="width:${a/cs.length*100}%;background:#2e8b57"></b><b style="width:${s/cs.length*100}%;background:#e0a526"></b></div><span style="font-variant-numeric:tabular-nums">${a} / ${cs.length}</span></div>`}).join("")}
@@ -512,7 +569,7 @@ function progressText(){const lrn=ALL.filter(c=>learned(P[c.id])).length,seen=AL
   let streak=0;for(let i=(D[dk(0)]&&D[dk(0)].rv)?0:1;i<1000&&D[dk(i)]&&D[dk(i)].rv;i++)streak++;
   const tricky=ALL.filter(c=>P[c.id]&&P[c.id].x).sort((a,b)=>P[b.id].x-P[a.id].x).slice(0,8).map(c=>`• ${c.f} (${P[c.id].x}× forgotten)`).join("\n");
   const last=T.slice(-3).map(t=>`• ${t.set}: ${t.score}/${t.n}`).join("\n");
-  return `📊 Progress report: ${studentName()}\nLearned: ${lrn}/${ALL.length} words · started ${seen}\nStreak: ${streak} day(s)\nHomework done: ${Object.values(H).filter(h=>h.done).length}/4\n\n`+L.map(l=>{const cs=ALL.filter(c=>c.l===l);return `• ${l.t}: ${cs.filter(c=>learned(P[c.id])).length}/${cs.length}`}).join("\n")+(last?`\n\nLast tests:\n${last}`:"")+(tricky?`\n\nTricky words:\n${tricky}`:"")}
+  return `📊 Progress report: ${studentName()}\nLearned: ${lrn}/${ALL.length} words · started ${seen}\nStreak: ${streak} day(s)\nHomework done: ${Object.values(H).filter(h=>h.done).length}/${document.querySelectorAll(".task").length}\n\n`+L.map(l=>{const cs=ALL.filter(c=>c.l===l);return `• ${l.t}: ${cs.filter(c=>learned(P[c.id])).length}/${cs.length}`}).join("\n")+(last?`\n\nLast tests:\n${last}`:"")+(tricky?`\n\nTricky words:\n${tricky}`:"")}
 
 /* --- teacher setup (#teacher) --- */
 function teacher(){const t=$("teacher");
@@ -537,6 +594,73 @@ function teacher(){const t=$("teacher");
   $("cp").onclick=async()=>{try{await navigator.clipboard.writeText($("lnk").textContent);$("cp").textContent="Copied!"}catch(e){$("cp").textContent="Select the link and copy it"}};
   $("use").onclick=()=>{cfg=cur();LS("cfg",cfg);tgNote();view("about",true)};
   if(cfg.token&&cfg.chat)showLink(cfg)}
+
+/* --- lessons (from lessons.js) --- */
+const CL=window.CLASS_LESSONS||[];let lesDone=false;
+const LP=LS("les")||{};const saveLP=()=>LS("les",LP);
+const sayT=t=>speak({f:t.replace(/[↗↘]|\/\//g," "),b:""});
+const sbtn=t=>`<button class="ssay" data-t="${esc(t)}" aria-label="Listen">${ico}</button>`;
+const nrm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+function lessonHTML(L,i,latest){
+  const k=L.id,st=LP[k]||(LP[k]={});
+  let h=`<details class="les" data-k="${k}"${latest?" open":""}><summary><span class="num">Lesson ${L.n}</span><span class="meta">${esc(L.date)}${L.meta?" · "+esc(L.meta):""}</span><h3 class="t">${esc(L.title)}</h3><div class="open">Open the lesson ▾</div></summary>`;
+  h+=`<div class="lgrid"><div><h4 style="margin:10px 0 6px">Aim</h4><p>${esc(L.aim)}</p>${L.why?`<p style="color:var(--mute)">${esc(L.why)}</p>`:""}</div><div>${L.sub?`<h4 style="margin:10px 0 6px">We also work on</h4><ul class="ticks">${L.sub.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></div>`;
+  if(L.steps)h+=`<div class="blk"><h4>What we do in this lesson</h4><ul class="ticks">${L.steps.map(s=>`<li><b>${esc(s[0])}${/[?!.]$/.test(s[0])?"":"."}</b> ${esc(s[1])}</li>`).join("")}</ul></div>`;
+  if(L.words)h+=`<div class="blk"><h4><span>Words</span> from the brand</h4><div class="scroll"><table class="wtab"><tr><th></th><th>Word</th><th>Stress</th><th>Українською</th></tr>${L.words.map(w=>`<tr><td>${sbtn(w[0])}</td><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</table></div>${L.deck?`<button class="go" style="--k:var(--rose)" data-deck="${esc(L.deck)}">Practise these words in Flashcards</button>`:""}</div>`;
+  if(L.speech){h+=`<div class="blk"><h4><span>Listen</span>: the speech</h4><p style="font-size:14px;color:var(--mute)">Tap a line to hear it, or play the whole speech. // means a pause.</p><button class="go" style="--k:var(--rose);margin:0 0 10px" data-all>▶ Play the whole speech</button><div class="speech">${L.speech.map(x=>`<span data-t="${esc(x)}">${esc(x)}</span>`).join(" <i>//</i> ")}</div>`;
+    if(L.gist)h+=`<h4 style="margin:16px 0 6px">${esc(L.gist.q)}</h4><div class="qz" data-q="gist">${L.gist.o.map((o,j)=>`<div class="qrow"><span>${"abc"[j]}) ${esc(o)}</span><button class="mini" data-g="${j}">This one</button></div>`).join("")}</div>`;
+    if(L.tf)h+=`<h4 style="margin:16px 0 6px">True or false?</h4><div class="qz" data-q="tf">${L.tf.map((t,j)=>`<div class="qrow" data-j="${j}"><span>${j+1}. ${esc(t[0])}</span><span class="bt"><button class="mini" data-tf="1">True</button><button class="mini" data-tf="0">False</button></span><span class="why"></span></div>`).join("")}</div>`;
+    h+=`</div>`}
+  const G=L.grammar;
+  if(G){h+=`<div class="blk"><h4><span>Grammar</span>: ${esc(G.title)}</h4><div class="lgrid"><div><ul class="ticks">${G.examples.map(x=>`<li><b>${esc(x)}</b></li>`).join("")}</ul>${G.meaning?`<p style="margin-top:10px">${G.meaning.map(esc).join(" ")}</p>`:""}</div><div><div class="scroll"><table class="gt">${G.table.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>${G.pron?`<p style="font-size:15px">${G.pron.map(esc).join(" · ")}</p>`:""}</div></div>`;
+    if(G.practice)h+=`<h4 style="margin:16px 0 4px">Put the verb in the passive</h4><form data-gp>${G.practice.map((x,j)=>{const [a,b]=x[0].split("___");return `<div class="gp" data-j="${j}"><span>${j+1}. ${esc(a)}</span><input aria-label="answer ${j+1}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc((st.gp||[])[j]||"")}"><span>${esc(b)}</span><em></em></div>`}).join("")}<button class="go" style="--k:var(--rose)" type="submit">Check my answers</button> <span class="gpres" style="font-weight:700"></span></form>`;
+    if(G.match){const opts=G.match.items.map(x=>x[1]);h+=`<h4 style="margin:18px 0 4px">${esc(G.match.title)}</h4><div class="match">${G.match.items.map((x,j)=>`<div class="gp"><b>${esc(x[0])}</b><select data-m="${j}"><option value="">Choose…</option>${opts.map(o=>`<option${(st.m||[])[j]===o?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("")}<p class="mres" style="font-weight:700;margin-top:8px"></p></div>`}
+    h+=`</div>`}
+  if(L.voice)h+=`<div class="blk"><h4><span>Voice</span> toolkit</h4><div class="scroll"><table class="wtab"><tr><th></th><th>Tool</th><th>What</th><th>Example</th></tr>${L.voice.map(v=>`<tr><td>${sbtn(v[2])}</td><td><b>${esc(v[0])}</b></td><td>${esc(v[1])}</td><td>${esc(v[2])}</td></tr>`).join("")}</table></div>
+    ${L.stress?`<h4 style="margin:16px 0 4px">Find the stress</h4><p style="font-size:14px;color:var(--mute)">Say each line, decide which words are stressed, then check.</p><div class="qz">${L.stress.map(x=>`<div class="qrow"><span>${esc(x[0])}</span><span class="bt">${sbtn(x[0])}<button class="mini" data-rev="${esc(x[1])}">Check</button></span><span class="why"></span></div>`).join("")}</div>`:""}</div>`;
+  if(L.planner){h+=`<div class="blk plan"><h4><span>My 1-minute pitch</span>: planner</h4><p style="font-size:14px;color:var(--mute)">Write short notes, not full sentences. They are saved on this device.</p>${L.planner.map((x,j)=>`<label for="${k}p${j}">${j+1}. ${esc(x)}</label><textarea id="${k}p${j}" data-p="${j}" rows="1">${esc((st.p||[])[j]||"")}</textarea>`).join("")}
+    <div class="timer"><b class="tm">1:00</b><button class="go" style="--k:var(--rose);margin:0" data-timer>Start 60 seconds</button>${cfg.token?`<button class="go" style="--k:#7d5c63;margin:0" data-sendplan>Send my notes to my teacher</button>`:""}<span class="pst" style="font-size:14px;color:var(--mute)"></span></div>`;
+    if(L.checklist)h+=`<h4 style="margin:18px 0 4px">How did I do? Rate yourself</h4><div class="qz">${L.checklist.map((c,j)=>`<div class="qrow"><span>${esc(c)}</span><span class="stars" data-c="${j}">${[1,2,3].map(n=>`<button aria-label="${n} star${n>1?"s":""}" data-s="${n}" class="${((st.c||[])[j]||0)>=n?"on":""}">★</button>`).join("")}</span></div>`).join("")}</div>`;
+    h+=`</div>`}
+  if(L.tips)h+=`<div class="blk"><h4>Watch out</h4><ul class="ticks">${L.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  if(L.homework)h+=`<div class="blk"><h4><span>Homework</span></h4><div class="hwbox">${esc(L.homework)}</div></div>`;
+  return h+`</details>`;
+}
+function lessonsInit(){if(lesDone||!CL.length)return;lesDone=true;
+  $("lesList").innerHTML=CL.map((L,i)=>lessonHTML(L,i,i===CL.length-1)).reverse().join("");
+  document.querySelectorAll("#lesList .les").forEach(el=>wireLesson(el,CL.find(x=>x.id===el.dataset.k)))}
+function wireLesson(el,L){const k=L.id,st=LP[k];
+  el.addEventListener("click",e=>{const t=e.target;
+    const sb=t.closest(".ssay");if(sb){sayT(sb.dataset.t);return}
+    const sp=t.closest(".speech span");if(sp){el.querySelectorAll(".speech span").forEach(x=>x.classList.toggle("on",x===sp));sayT(sp.dataset.t);return}
+    if(t.closest("[data-all]")){sayT(L.speech.join(" "));return}
+    const dk=t.closest("[data-deck]");if(dk){ui.l=dk.dataset.deck;ui.g="all";extra=false;saveUi();buildQueue();view("cards",true);scrollTo({top:0});return}
+    const g=t.closest("[data-g]");if(g){const j=+g.dataset.g;el.querySelectorAll("[data-g]").forEach(b=>{b.className="mini"+(+b.dataset.g===L.gist.a?" ok":b===g?" bad":"");b.textContent=+b.dataset.g===L.gist.a?"Correct ✓":b===g?"Not this one":"This one"});return}
+    const tf=t.closest("[data-tf]");if(tf){const row=tf.closest(".qrow"),it=L.tf[+row.dataset.j],ans=tf.dataset.tf==="1",ok=ans===it[1];
+      row.querySelectorAll("[data-tf]").forEach(b=>b.className="mini"+((b.dataset.tf==="1")===it[1]?" ok":b===tf?" bad":""));
+      row.querySelector(".why").textContent=(ok?"Yes! ":"Not quite. ")+(it[1]?"True.":"False.")+(it[2]?" "+it[2]:"");return}
+    const rv=t.closest("[data-rev]");if(rv){rv.closest(".qrow").querySelector(".why").textContent="Stressed: "+rv.dataset.rev;return}
+    const s=t.closest("[data-s]");if(s){const j=+s.parentNode.dataset.c,n=+s.dataset.s;(st.c=st.c||[])[j]=n;saveLP();s.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.s<=n));return}
+    if(t.closest("[data-timer]"))timer(el,t.closest("[data-timer]"));
+    if(t.closest("[data-sendplan]")){const b=t.closest("[data-sendplan]");b.disabled=true;
+      const txt=`🎤 ${studentName()}'s pitch notes · Lesson ${L.n}\n`+L.planner.map((x,j)=>`${j+1}. ${x}\n   ${((st.p||[])[j]||"—").trim()}`).join("\n")+(st.c&&st.c.some(Boolean)?`\n\nSelf-rating:\n`+L.checklist.map((c,j)=>`• ${c}: ${"★".repeat(st.c[j]||0)||"—"}`).join("\n"):"");
+      tgSend(txt).then(ok=>{el.querySelector(".pst").textContent=ok?"Sent!":"Could not send. Try again.";b.disabled=false})}
+  });
+  const f=el.querySelector("[data-gp]");
+  if(f){f.addEventListener("input",e=>{const r=e.target.closest(".gp");if(!r)return;(st.gp=st.gp||[])[+r.dataset.j]=e.target.value;e.target.className="";saveLP()});
+    f.onsubmit=e=>{e.preventDefault();let n=0;const P2=L.grammar.practice,wrong=[];
+      f.querySelectorAll(".gp").forEach(r=>{const j=+r.dataset.j,inp=r.querySelector("input"),acc=P2[j][1].split("|").map(nrm),ok=acc.includes(nrm(inp.value));
+        inp.className=ok?"ok":"bad";r.querySelector("em").textContent=ok?"":"→ "+P2[j][1].split("|")[0];if(ok)n++;else wrong.push(P2[j][0].replace(/\s*\([^)]*\)/,"").replace("___",P2[j][1].split("|")[0])+" (wrote: "+(inp.value.trim()||"nothing")+")")});
+      f.querySelector(".gpres").textContent=n+" / "+P2.length+(n===P2.length?" · Perfect!":"");
+      notify(`✏️ ${studentName()} · Lesson ${L.n} grammar (${L.grammar.title})\nScore: ${n}/${P2.length}`+(wrong.length?`\nMistakes:\n${wrong.map(w=>"• "+w).join("\n")}`:"\nNo mistakes 🎉"))}}
+  const m=el.querySelector(".match");
+  if(m){const chk=()=>{const it=L.grammar.match.items;let n=0,all=true;m.querySelectorAll("select").forEach((s2,j)=>{if(!s2.value)all=false;if(s2.value===it[j][1])n++});m.querySelector(".mres").textContent=all?(n===it.length?"All correct! Now say the three steps aloud.":n+" of "+it.length+" correct. Try again."):""};
+    m.addEventListener("change",e=>{const j=+e.target.dataset.m;(st.m=st.m||[])[j]=e.target.value;saveLP();chk()});chk()}
+  el.querySelectorAll("[data-p]").forEach(t=>t.addEventListener("input",()=>{(st.p=st.p||[])[+t.dataset.p]=t.value;saveLP()}));
+}
+let tmI=null;
+function timer(el,b){const out=el.querySelector(".tm");if(tmI){clearInterval(tmI);tmI=null;b.textContent="Start 60 seconds";out.textContent="1:00";return}
+  let left=60;b.textContent="Stop";tmI=setInterval(()=>{left--;out.textContent="0:"+String(Math.max(0,left)).padStart(2,"0");if(left<=0){clearInterval(tmI);tmI=null;b.textContent="Start 60 seconds";out.textContent="Time!"}},1000)}
 
 /* --- boot --- */
 if(ui.l!=="all"&&!L.find(l=>l.id===ui.l)){ui.l="all";ui.g="all"}

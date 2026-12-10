@@ -1,4 +1,25 @@
 window.LESSONS=[
+{id:"stage",t:"OKO on stage",u:"Lesson 1 · 10 Dec",c:"#c0396b",g:[
+{n:"Brand words",k:[
+["brow artist","бровіст/ка","Stress: BROW artist"],
+["lamination","ламінування","Stress: lamiNAtion · We have a three-step lamination system."],
+["henna","хна","Stress: HENna · Our henna is mixed with water."],
+["tweezers","пінцет","Stress: TWEEzers · Our tweezers are made of medical steel."],
+["brush","пензлик","Stress: BRUSH"],
+["silicone shield","силіконовий валик","Stress: SIlicone SHIELD"],
+["sachet","саше","Stress: SAchet"],
+["wholesale","опт","Stress: WHOLEsale · We sell to shops and salons."],
+["certified","сертифікований","Stress: CERtified · Our henna is certified."],
+["cruelty-free","не тестується на тваринах","Stress: CRUELty-free · Our products are not tested on animals."],
+["From masters to masters.","Від майстрів для майстрів.","OKO's motto"]]},
+{n:"Present simple passive",k:[
+["The henna ___ with water. (mix)","The henna is mixed with water.","is / are + V3"],
+["Our products ___ in Ukraine and abroad. (sell)","Our products are sold in Ukraine and abroad.","plural → are"],
+["Each product ___ before sale. (test)","Each product is tested before sale.","singular → is"],
+["The tweezers ___ of medical steel. (make)","The tweezers are made of medical steel.","make → made"],
+["Orders over 1500 UAH ___ for free. (deliver)","Orders over 1500 UAH are delivered for free."],
+["The hair structure ___. (change)","The hair structure is changed.","Lamination step 1 · LIFT"],
+["The hair ___. (fix)","The hair is fixed.","Lamination step 2 · FIX & VOLUME"]]}]},
 {id:"beauty",t:"Summer beauty routine",u:"Vocabulary · June",c:"#d9577f",g:[
 {n:"Skin and glow",k:[
 ["SPF / sunscreen","сонцезахисний крем","/ˈsʌnskriːn/ · Never skip SPF in summer, even on cloudy days."],
